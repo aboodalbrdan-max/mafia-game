@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شاشة العرض — لعبة المافيا</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="host.css?v=3" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">🎩</span>
+        <div>
+          <h1>لعبة المافيا</h1>
+          <span class="subtitle">شاشة العرض الرئيسية والنتائج</span>
+        </div>
+      </div>
+
+      <div class="status-cluster">
+        <div class="badge" id="phaseBadge">بانتظار اللاعبين</div>
+        <div class="badge muted" id="dayBadge">اللوبي</div>
+      </div>
+
+      <div class="room-box">
+        <div class="room-info">
+          <span class="label">رمز الغرفة</span>
+          <strong id="roomCodeText">-----</strong>
+          <select id="ipSelect" title="تغيير عنوان الشبكة"></select>
+        </div>
+        <img id="qrImage" class="hidden" alt="QR للانضمام" title="اضغط للتكبير" />
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-grid">
+      <!-- عمود اللاعبين -->
+      <section class="panel players-panel">
+        <div class="panel-head">
+          <h2>اللاعبون (<span id="playerCount">0</span>)</h2>
+          <span id="progressText" class="progress-pill"></span>
+        </div>
+        <div id="playersGrid" class="players-grid"></div>
+      </section>
+
+      <!-- عمود الأحداث والإعدادات -->
+      <section class="panel side-panel">
+        <div class="banner" id="phaseBanner">
+          <h2 id="bannerTitle">امسح رمز الـ QR من هاتفك للانضمام</h2>
+          <p id="bannerSub">وجّه كاميرا الهاتف نحو الباركود أو أدخل رمز الغرفة يدوياً.</p>
+        </div>
+
+        <!-- بطاقة الباركود الكبيرة في اللوبي -->
+        <div id="lobbyQrCard" class="lobby-qr-card">
+          <div class="qr-frame">
+            <img id="bigQrImage" class="hidden" alt="QR كبير للانضمام" title="اضغط للتكبير" />
+          </div>
+          <div class="qr-details">
+            <span class="label">رمز الغرفة</span>
+            <strong id="bigRoomCode">-----</strong>
+            <p class="join-url" id="joinUrlText">...</p>
+            <button id="zoomQrBtn" type="button" class="btn-outline small-btn">🔍 تكبير الباركود للشاشة الكاملة</button>
+          </div>
+        </div>
+
+        <!-- إعدادات قبل بدء اللعبة -->
+        <div id="lobbyControls" class="controls-card">
+          <h3>الأدوار الاختيارية</h3>
+          <div class="toggles">
+            <label><input type="checkbox" id="optGodfather" checked /> العرّاب (يُفعّل عند 2+ مافيا)</label>
+            <label><input type="checkbox" id="optSilencer" checked /> المُسكِت (يُفعّل عند 2+ مافيا)</label>
+            <label><input type="checkbox" id="optGrandma" checked /> الجدة 👵</label>
+            <label><input type="checkbox" id="optSniper" checked /> القنّاص 🎯</label>
+          </div>
+          <button id="startGameBtn" class="btn-gold">ابدأ اللعبة الآن</button>
+        </div>
+
+        <!-- أزرار التحكم أثناء اللعبة -->
+        <div class="action-row">
+          <button id="advancePhaseBtn" class="btn-crimson hidden">بدء التصويت الآن</button>
+          <button id="newGameBtn" class="btn-outline hidden">جولة جديدة</button>
+        </div>
+
+        <!-- صندوق النتيجة النهائية -->
+        <div id="winnerBanner" class="winner-box hidden">
+          <h2 id="winnerTitle"></h2>
+          <p id="winnerReason"></p>
+          <div id="revealedRolesGrid" class="revealed-grid"></div>
+        </div>
+
+        <!-- سجل الأحداث -->
+        <div class="events-box">
+          <h3>سجل الأحداث</h3>
+          <ul id="eventsList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- شريط ملخص عدد الأدوار -->
+    <footer class="bottom-bar" id="roleSummaryBar">
+      الأدوار تُوزّع تلقائياً عند بدء اللعبة
+    </footer>
+  </div>
+
+  <!-- نافذة تكبير الباركود بملء الشاشة -->
+  <div id="qrModal" class="qr-modal hidden">
+    <div class="qr-modal-card">
+      <h2>امسح الباركود للانضمام</h2>
+      <div class="qr-modal-frame">
+        <img id="modalQrImage" class="hidden" alt="QR ملء الشاشة" />
+      </div>
+      <div class="modal-code-row">
+        <span>رمز الغرفة:</span>
+        <strong id="modalRoomCode">-----</strong>
+      </div>
+      <p class="join-url" id="modalJoinUrl">...</p>
+      <button id="closeQrModalBtn" type="button" class="btn-gold">إغلاق</button>
+    </div>
+  </div>
+
+  <div id="errorToast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="host.js?v=3"></script>
+</body>
+</html>

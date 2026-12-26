@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>لاعب — لعبة المافيا</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="player.css" />
+</head>
+<body>
+  <div class="phone-shell">
+    <!-- شريط علوي مختصر أثناء اللعب -->
+    <header id="playerHeader" class="player-header hidden">
+      <div>
+        <strong id="headerPhase">المرحلة</strong>
+        <span id="headerDay" class="muted"></span>
+      </div>
+      <div class="header-right">
+        <span id="headerTimer" class="mini-timer">--:--</span>
+        <button id="miniCardBtn" class="mini-card-btn">بطاقتي</button>
+      </div>
+    </header>
+
+    <!-- 1. شاشة الانضمام -->
+    <section id="viewJoin" class="view">
+      <div class="logo-block">
+        <span class="big-emoji">🎩</span>
+        <h1>لعبة المافيا</h1>
+        <p>ادخل الغرفة من هاتفك</p>
+      </div>
+      <div class="card-box">
+        <label>رمز الغرفة</label>
+        <input type="text" id="joinCode" maxlength="6" placeholder="مثال: ABC12" autocomplete="off" />
+
+        <label>اسمك</label>
+        <input type="text" id="joinName" maxlength="18" placeholder="اكتب اسمك" autocomplete="off" />
+
+        <label>اختر صورتك الرمزية</label>
+        <div id="avatarPicker" class="avatar-picker"></div>
+
+        <button id="joinBtn" class="btn-gold">انضمام للعبة</button>
+        <p id="joinError" class="error-text"></p>
+      </div>
+    </section>
+
+    <!-- انتظار في اللوبي -->
+    <section id="viewLobby" class="view hidden">
+      <div class="card-box center">
+        <span class="big-emoji" id="lobbyAvatar">🕶️</span>
+        <h2 id="lobbyName">مرحباً</h2>
+        <p class="muted">أنت داخل الغرفة <strong id="lobbyRoomCode"></strong></p>
+        <p class="pulse">بانتظار المُضيف لبدء اللعبة...</p>
+      </div>
+    </section>
+
+    <!-- 2. شاشة البطاقة والدور السري -->
+    <section id="viewCard" class="view hidden">
+      <p class="center muted">اضغط على البطاقة لإظهار أو إخفاء دورك السري</p>
+      <div id="roleCard" class="secret-card hidden-role">
+        <div id="cardFront" class="card-face">
+          <span class="big-emoji">🔒</span>
+          <h2>بطاقة سرية</h2>
+          <p>اضغط هنا لكشف دورك (تأكد أن أحداً لا ينظر إلى شاشتك)</p>
+        </div>
+        <div id="cardBack" class="card-face hidden">
+          <span class="big-emoji" id="roleEmoji">❓</span>
+          <span id="roleTeam" class="team-pill"></span>
+          <h2 id="roleName">الدور</h2>
+          <p id="roleDesc"></p>
+          <div id="teammatesBox" class="teammates-box hidden">
+            <strong>شركاؤك في المافيا:</strong>
+            <div id="teammatesList"></div>
+          </div>
+        </div>
+      </div>
+      <button id="goNightBtn" class="btn-crimson">الانتقال إلى مهمتي الليلية</button>
+    </section>
+
+    <!-- 3. شاشة المهمة الليلية -->
+    <section id="viewNight" class="view hidden">
+      <div class="card-box">
+        <h2 id="nightTitle">الليل — مهمتك السرية</h2>
+        <p id="nightDesc" class="muted"></p>
+
+        <div id="detectiveReportBox" class="report-box hidden">
+          <strong>آخر تقرير فحص سري:</strong>
+          <p id="detectiveReportText"></p>
+        </div>
+
+        <div id="nightOptions" class="options-list"></div>
+
+        <button id="nightConfirmBtn" class="btn-gold">تأكيد الاختيار</button>
+
+        <div id="nightWaiting" class="waiting-box hidden">
+          ✅ تم إرسال قرارك. بانتظار بقية اللاعبين...
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. شاشة النهار والتصويت -->
+    <section id="viewDay" class="view hidden">
+      <div class="card-box">
+        <h2 id="dayTitle">النهار</h2>
+        <div id="dayEventBox" class="event-box"></div>
+
+        <div id="silencedNotice" class="warning-box hidden">
+          🤫 تم إسكاتك هذه الجولة! لا يمكنك التصويت اليوم.
+        </div>
+
+        <div id="voteSection" class="hidden">
+          <h3>من تتهم بأنه من المافيا؟</h3>
+          <div id="voteOptions" class="options-list"></div>
+          <div class="btn-pair">
+            <button id="voteConfirmBtn" class="btn-crimson">تأكيد التصويت</button>
+            <button id="voteSkipBtn" class="btn-outline">تخطي التصويت</button>
+          </div>
+        </div>
+
+        <div id="voteWaiting" class="waiting-box hidden">
+          ✅ تم تسجيل صوتك! بانتظار انتهاء التصويت.
+        </div>
+      </div>
+    </section>
+
+    <!-- شاشة اللاعب المقصى -->
+    <section id="viewDead" class="view hidden">
+      <div class="card-box center">
+        <span class="big-emoji">💀</span>
+        <h2>تم إقصاؤك من اللعبة</h2>
+        <p class="muted" id="deadMessage">تابع الأحداث على شاشة العرض الرئيسية دون كشف دورك للأحياء!</p>
+      </div>
+    </section>
+
+    <!-- شاشة نهاية اللعبة -->
+    <section id="viewEnd" class="view hidden">
+      <div class="card-box center">
+        <h2 id="endTitle">انتهت اللعبة</h2>
+        <p id="endReason" class="muted"></p>
+        <div id="endRolesList" class="end-roles-list"></div>
+        <p class="muted" style="margin-top: 12px;">بانتظار المُضيف لبدء جولة جديدة...</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- نافذة عرض البطاقة السريعة -->
+  <div id="miniCardModal" class="modal hidden">
+    <div class="modal-card">
+      <span class="big-emoji" id="miniRoleEmoji"></span>
+      <span id="miniRoleTeam" class="team-pill"></span>
+      <h2 id="miniRoleName"></h2>
+      <p id="miniRoleDesc"></p>
+      <div id="miniTeammatesBox" class="teammates-box hidden"></div>
+      <button id="closeMiniCardBtn" class="btn-gold">إخفاء البطاقة</button>
+    </div>
+  </div>
+
+  <div id="errorToast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
